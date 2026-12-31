@@ -1,0 +1,24 @@
+# Byte-compiled / Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# Local Storage & Ephemeral Audio
+backend/storage/
+storage/
+*.db
+*.db-shm
+*.db-wal
+
+# Environment Secrets
+.env
+.env.local
+.env.*.local
+.vercel/

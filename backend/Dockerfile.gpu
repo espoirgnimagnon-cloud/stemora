@@ -1,0 +1,33 @@
+FROM pytorch/pytorch:2.4.1-cuda12.1-cudnn9-runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    STEMORA_HOST=0.0.0.0 \
+    STEMORA_PORT=8000 \
+    STEMORA_STORAGE_DIR=/data/storage \
+    STEMORA_DATABASE_PATH=/data/storage/stemora.db \
+    STEMORA_MODEL_CACHE_DIR=/data/storage/models \
+    STEMORA_MAX_CONCURRENT_LOCAL_JOBS=2 \
+    HF_HUB_DISABLE_SYMLINKS_WARNING=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    libsndfile1 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir onnxruntime-gpu && \
+    grep -vE "^(torch|torchaudio|onnxruntime)" /app/requirements.txt > /tmp/req_gpu.txt && \
+    pip install --no-cache-dir -r /tmp/req_gpu.txt
+
+COPY app /app/app
+
+RUN mkdir -p /data/storage && useradd -m -u 1000 stemora && chown -R stemora:stemora /app /data
+USER stemora
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
