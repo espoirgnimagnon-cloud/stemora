@@ -21,4 +21,4 @@
 | **Phase 9** | Authentification, Dashboard & Paramètres | ✅ Terminé | Mode Invité signé HMAC + JWT/bcrypt, migration invité → compte, `/dashboard`, `/settings` |
 | **Phase 10** | Sécurité, TTL Reaper & URLs signées | ✅ Terminé | Magic-bytes, `ffprobe`, isolation multi-tenant, HMAC HTTP 206, rate limiting, purge TTL |
 | **Phase 11** | Tests complets automatisés | ✅ Terminé | `pytest`: **23 passed** (audio, IA, outils, sécurité) + `tsc --noEmit`: **0 erreur** |
-| **Phase 12** | Documentation, Docker & Déploiement | 🔄 En cours | `README.md`, `.env.example`, `Dockerfile`, `Dockerfile.gpu`, `docker-compose.yml`, `vercel.json` |
+| **Phase 12** | Documentation, Docker & Déploiement | ✅ Terminé | GitHub `espoirgnimagnon-cloud/stemora`, Vercel `https://stemora-dynamic-flow.vercel.app`, `README.md`, `.env.example`, `Dockerfile` / `Dockerfile.gpu` |

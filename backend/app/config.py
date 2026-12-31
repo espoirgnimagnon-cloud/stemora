@@ -18,7 +18,11 @@ class Settings(BaseSettings):
     stemora_env: str = "development"
     stemora_host: str = "0.0.0.0"
     stemora_port: int = 8000
-    stemora_cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    stemora_cors_origins: str = (
+        "http://localhost:3000,http://127.0.0.1:3000,"
+        "https://stemora-studio.vercel.app,https://stemora-two.vercel.app,"
+        "https://stemora-dynamic-flow.vercel.app"
+    )
 
     stemora_jwt_secret: str = "stemora-dev-jwt-secret-key-replace-in-prod-9f8e7d6c5b4a"
     stemora_media_signing_secret: str = "stemora-dev-hmac-media-secret-replace-in-prod-1a2b3c4d"
