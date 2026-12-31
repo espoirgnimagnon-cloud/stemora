@@ -38,9 +38,10 @@ class Settings(BaseSettings):
 
     stemora_worker_mode: str = "local"  # "local" or "remote_gpu"
     stemora_max_concurrent_local_jobs: int = 1
-    stemora_cpu_threads: int = max(1, min(4, (os.cpu_count() or 2) // 2 or 2))
-    stemora_demucs_segment_seconds: float = 7.0
-    stemora_demucs_overlap: float = 0.25
+    stemora_cpu_threads: int = max(2, os.cpu_count() or 4)
+    stemora_demucs_segment_seconds: float = 7.8
+    stemora_demucs_overlap: float = 0.10
+    stemora_cpu_quantize_linear: bool = True
 
     stemora_remote_worker_url: str = ""
     stemora_remote_worker_token: str = ""

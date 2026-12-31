@@ -265,7 +265,7 @@ def validate_and_probe_audio(
     bit_rate_raw = fmt.get("bit_rate")
     bit_rate = int(bit_rate_raw) if bit_rate_raw and str(bit_rate_raw).isdigit() else None
 
-    # Fast stream integrity check to catch truncated/corrupted frames before queueing
+    # Fast stream integrity check (first 3 seconds + header verification) to avoid double-decoding long files
     verify_cmd = [
         ffmpeg_bin,
         "-v",
@@ -276,6 +276,8 @@ def validate_and_probe_audio(
         "file,pipe",
         "-i",
         str(file_path),
+        "-t",
+        "3",
         "-map",
         "0:a:0",
         "-f",

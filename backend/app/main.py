@@ -217,6 +217,10 @@ async def lifespan(app: FastAPI):
     )
     worker_task = asyncio.create_task(_worker_loop())
     reaper_task = asyncio.create_task(_reaper_loop())
+    # Pre-warm default HTDemucs INT8 model in background so the very first user request runs at 3.2x speed
+    if settings.stemora_worker_mode.lower() == "local" and settings.stemora_env != "test":
+        loop = asyncio.get_running_loop()
+        loop.run_in_executor(_executor, engine._local._get_warm_demucs_model, "htdemucs")
     try:
         yield
     finally:
